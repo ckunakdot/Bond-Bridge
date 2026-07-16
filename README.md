@@ -3,10 +3,13 @@
 A DriverWorks driver suite that integrates the Bond Bridge and Bridge Pro into Control4 over the Bond local HTTP API, with real-time state feedback via Bond Push (BPUP). Built for RF-controlled ceiling fans, shades, fireplaces, heaters, lights, generic on/off devices, and Sidekick keypads.
 
 The suite uses a gateway-plus-children architecture: one gateway driver talks to the Bond Bridge and handles all discovery, HTTP, and push; lightweight child drivers each represent a single Bond device or keypad and bind to the gateway.
-![Version](https://img.shields.io/badge/version-2.2-blue)
+
+##
+![Version](https://img.shields.io/badge/version-1.0-blue)
   <img src="https://img.shields.io/badge/Control4-OS%203.x.x-red" alt="Control4 OS 3.x.x">
   <img src="https://img.shields.io/badge/Control4-OS%204.x-blue" alt="Control4 OS 4.x">
   <a href="https://www.buymeacoffee.com/ckunakdot" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy Me A Coffee" style="height: 41px !important;width: 174px !important;box-shadow: 0px 3px 2px 0px rgba(190, 190, 190, 0.5) !important;-webkit-box-shadow: 0px 3px 2px 0px rgba(190, 190, 190, 0.5) !important;" ></a>
+  
 ## Highlights
 
 - Local control only. No cloud dependency; all traffic is on your LAN to the Bridge.
