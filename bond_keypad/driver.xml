@@ -1,0 +1,206 @@
+<devicedata>
+  <copyright>Copyright 2026 Corey Kunak</copyright>
+  <creator>Corey Kunak</creator>
+  <manufacturer>Bond Home</manufacturer>
+  <name>Bond Keypad</name>
+  <model>Bond - Sidekick Keypad (SKS-500)</model>
+  <created>07/11/2026 12:00 AM</created>
+  <modified>07/12/2026 12:00 PM</modified>
+  <version>1.0.27</version>
+  <small image_source="c4z">device_sm.png</small>
+  <large image_source="c4z">device_lg.png</large>
+  <control>lua_gen</control>
+  <controlmethod>other</controlmethod>
+  <proxy name="Bond Keypad">keypad_proxy</proxy>
+  <driver>DriverWorks</driver>
+  <OnlineCategory>others</OnlineCategory>
+  <capabilities>
+    <has_leds>False</has_leds>
+    <push_release_support>True</push_release_support>
+    <click_support>True</click_support>
+    <multi_click_support>True</multi_click_support>
+    <fully_customizable>True</fully_customizable>
+    <button_behavior>False</button_behavior>
+    <has_load>False</has_load>
+  </capabilities>
+  <config>
+    <script file="driver.lua"/>
+    <documentation file="www/documentation.html"/>
+    <properties>
+      <property><name>Bond Keypad</name><type>LIST</type><items><item>-- select --</item></items><default>-- select --</default><readonly>false</readonly><description>Choose the Bond keypad (list populated by the gateway).</description></property>
+      <property><name>Keypad ID</name><type>STRING</type><default/><readonly>false</readonly><description>Auto-filled by the dropdown, or type a Sidekick id (e.g. SHAFF07426).</description></property>
+      <property><name>Keypad Info</name><type>STRING</type><default/><readonly>true</readonly></property>
+      <property><name>Battery Level</name><type>STRING</type><default>n/a</default><readonly>true</readonly></property>
+      <property><name>Signal Strength</name><type>STRING</type><default>n/a</default><readonly>true</readonly></property>
+      <property><name>Number of Keys</name><type>STRING</type><default>8</default><readonly>true</readonly></property>
+      <property><name>Last Event</name><type>STRING</type><default>n/a</default><readonly>true</readonly></property>
+      <property><name>Debug Mode</name><type>LIST</type><items><item>Off</item><item>Print</item><item>Log</item><item>Print and Log</item></items><default>Print</default><readonly>false</readonly></property>
+    </properties>
+    <actions>
+      <action><name>Refresh Keypad List</name><command>Refresh Keypad List</command></action>
+      <action><name>Register With Gateway</name><command>Register With Gateway</command></action>
+      <action><name>Recreate Buttons</name><command>Recreate Buttons</command></action>
+    </actions>
+  </config>
+  <connections>
+    <connection>
+      <id>5002</id><facing>6</facing><connectionname>Keypad</connectionname>
+      <type>2</type><consumer>False</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><autobind>True</autobind><classname>KEYPAD</classname></class></classes>
+    </connection>
+    <connection>
+      <id>999</id><facing>1</facing><connectionname>Bond Device</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>True</linelevel>
+      <classes><class><classname>BOND_DEVICE</classname><autobind>True</autobind></class></classes>
+    </connection>
+      <connection>
+      <id>200</id><facing>6</facing><connectionname>Button 1 Hold Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>201</id><facing>6</facing><connectionname>Button 2 Hold Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>202</id><facing>6</facing><connectionname>Button 3 Hold Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>203</id><facing>6</facing><connectionname>Button 4 Hold Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>204</id><facing>6</facing><connectionname>Button 5 Hold Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>205</id><facing>6</facing><connectionname>Button 6 Hold Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>206</id><facing>6</facing><connectionname>Button 7 Hold Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>207</id><facing>6</facing><connectionname>Button 8 Hold Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>210</id><facing>6</facing><connectionname>Button 1 Single Tap Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>211</id><facing>6</facing><connectionname>Button 2 Single Tap Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>212</id><facing>6</facing><connectionname>Button 3 Single Tap Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>213</id><facing>6</facing><connectionname>Button 4 Single Tap Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>214</id><facing>6</facing><connectionname>Button 5 Single Tap Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>215</id><facing>6</facing><connectionname>Button 6 Single Tap Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>216</id><facing>6</facing><connectionname>Button 7 Single Tap Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>217</id><facing>6</facing><connectionname>Button 8 Single Tap Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>220</id><facing>6</facing><connectionname>Button 1 Double Tap Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>221</id><facing>6</facing><connectionname>Button 2 Double Tap Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>222</id><facing>6</facing><connectionname>Button 3 Double Tap Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>223</id><facing>6</facing><connectionname>Button 4 Double Tap Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>224</id><facing>6</facing><connectionname>Button 5 Double Tap Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>225</id><facing>6</facing><connectionname>Button 6 Double Tap Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>226</id><facing>6</facing><connectionname>Button 7 Double Tap Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>227</id><facing>6</facing><connectionname>Button 8 Double Tap Link</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+</connections>
+  <composer_categories>
+    <category>User Interface</category>
+  </composer_categories>
+</devicedata>

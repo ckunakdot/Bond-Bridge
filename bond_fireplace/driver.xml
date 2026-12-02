@@ -1,0 +1,85 @@
+<devicedata>
+  <copyright>Copyright 2026 Corey Kunak</copyright>
+  <creator>Corey Kunak</creator>
+  <manufacturer>Bond Home</manufacturer>
+  <name>Bond Fireplace</name>
+  <model>Bond - Fireplace</model>
+  <created>07/12/2026 12:00 AM</created>
+  <modified>07/12/2026 12:00 AM</modified>
+  <version>1.0.27</version>
+  <small image_source="c4z">icons/device_sm.png</small>
+  <large image_source="c4z">icons/device_lg.png</large>
+  <control>lua_gen</control>
+  <proxy proxybindingid="5001">light</proxy>
+  <driver>DriverWorks</driver>
+  <config>
+    <script file="driver.lua"/>
+    <documentation file="www/documentation.html"/>
+    <properties>
+      <property><name>Bond Device</name><type>LIST</type><items><item>-- select --</item></items><default>-- select --</default><readonly>false</readonly><description>Choose the Bond fireplace (list populated by the gateway once bound).</description></property>
+      <property><name>Bond Device ID</name><type>STRING</type><default/><readonly>false</readonly><description>Auto-filled by the dropdown, or type the id from the gateway's Print Device Table.</description></property>
+      <property><name>Device Info</name><type>STRING</type><default/><readonly>true</readonly></property>
+      <property><name>Debug Mode</name><type>LIST</type><items><item>Off</item><item>Print</item><item>Log</item><item>Print and Log</item></items><default>Print</default><readonly>false</readonly></property>
+    </properties>
+    <actions>
+      <action><name>Register With Gateway</name><command>Register With Gateway</command></action>
+      <action><name>Refresh Device List</name><command>Refresh Device List</command></action>
+    </actions>
+  </config>
+  <connections>
+    <connection>
+      <id>5001</id><facing>6</facing><connectionname>Bond Fireplace</connectionname>
+      <type>2</type><consumer>False</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>LIGHT</classname></class></classes>
+    </connection>
+    <connection>
+      <id>999</id><facing>1</facing><connectionname>Bond Device</connectionname>
+      <type>1</type><consumer>True</consumer>
+      <audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BOND_DEVICE</classname><autobind>True</autobind></class></classes>
+    </connection>
+  </connections>
+  <capabilities>
+    <dimmer>True</dimmer>
+    <supports_target>True</supports_target>
+    <supports_color>False</supports_color>
+    <supports_color_temperature>False</supports_color_temperature>
+    <navigator_display_option proxybindingid="5001">
+      <display_icons>
+        <Icon width="300" height="300">controller://driver/bond_fireplace/icons/300x300/turn-off.png</Icon>
+        <Icon width="512" height="512">controller://driver/bond_fireplace/icons/512x512/turn-off.png</Icon>
+        <Icon width="1024" height="1024">controller://driver/bond_fireplace/icons/1024x1024/turn-off.png</Icon>
+        <Icon width="70" height="70">controller://driver/bond_fireplace/icons/70x70/turn-off.png</Icon>
+        <Icon width="90" height="90">controller://driver/bond_fireplace/icons/90x90/turn-off.png</Icon>
+        <state id="Off">
+          <Icon width="300" height="300">controller://driver/bond_fireplace/icons/300x300/turn-off.png</Icon>
+        <Icon width="512" height="512">controller://driver/bond_fireplace/icons/512x512/turn-off.png</Icon>
+        <Icon width="1024" height="1024">controller://driver/bond_fireplace/icons/1024x1024/turn-off.png</Icon>
+          <Icon width="70" height="70">controller://driver/bond_fireplace/icons/70x70/turn-off.png</Icon>
+          <Icon width="90" height="90">controller://driver/bond_fireplace/icons/90x90/turn-off.png</Icon>
+        </state>
+        <state id="On">
+          <Icon width="300" height="300">controller://driver/bond_fireplace/icons/300x300/turn-on.png</Icon>
+        <Icon width="512" height="512">controller://driver/bond_fireplace/icons/512x512/turn-on.png</Icon>
+        <Icon width="1024" height="1024">controller://driver/bond_fireplace/icons/1024x1024/turn-on.png</Icon>
+          <Icon width="70" height="70">controller://driver/bond_fireplace/icons/70x70/turn-on.png</Icon>
+          <Icon width="90" height="90">controller://driver/bond_fireplace/icons/90x90/turn-on.png</Icon>
+        </state>
+      </display_icons>
+    </navigator_display_option>
+  </capabilities>
+  <events>
+    <event><id>1</id><name>Fireplace Turned On</name><description>Fireplace Turned On</description></event>
+    <event><id>2</id><name>Fireplace Turned Off</name><description>Fireplace Turned Off</description></event>
+    <event><id>3</id><name>Fireplace Flame Low</name><description>Fireplace Flame Low</description></event>
+    <event><id>4</id><name>Fireplace Flame Medium</name><description>Fireplace Flame Medium</description></event>
+    <event><id>5</id><name>Fireplace Flame High</name><description>Fireplace Flame High</description></event>
+    <event><id>6</id><name>Fireplace Fan Low</name><description>Fireplace Fan Low</description></event>
+    <event><id>7</id><name>Fireplace Fan Medium</name><description>Fireplace Fan Medium</description></event>
+    <event><id>8</id><name>Fireplace Fan High</name><description>Fireplace Fan High</description></event>
+  </events>
+  <composer_categories>
+    <category>Comfort</category>
+  </composer_categories>
+</devicedata>

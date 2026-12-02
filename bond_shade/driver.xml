@@ -1,0 +1,77 @@
+<devicedata>
+  <copyright>Copyright 2026 Corey Kunak</copyright>
+  <creator>Corey Kunak</creator>
+  <manufacturer>Bond Home</manufacturer>
+  <name>Bond Shade</name>
+  <model>Bond - Shade / Blind / Awning</model>
+  <created>07/11/2026 12:00 AM</created>
+  <modified>07/11/2026 05:00 PM</modified>
+  <version>1.0.27</version>
+  <small image_source="c4z">device_sm.png</small>
+  <large image_source="c4z">device_lg.png</large>
+  <control>lua_gen</control>
+  <proxy proxybindingid="5001">blind</proxy>
+  <driver>DriverWorks</driver>
+  <config>
+    <script file="driver.lua"/>
+    <documentation file="www/documentation.html"/>
+    <properties>
+      <property><name>Bond Device</name><type>LIST</type><items><item>-- select --</item></items><default>-- select --</default><readonly>false</readonly><description>Choose the Bond device (list populated by the gateway once bound).</description></property>
+      <property><name>Bond Device ID</name><type>STRING</type><default/><readonly>false</readonly><description>Auto-filled by the dropdown, OR type the id from the gateway's Print Device Table (e.g. 6617d9b1).</description></property>
+      <property><name>Device Info</name><type>STRING</type><default/><readonly>true</readonly></property>
+      <property><name>Travel Time (s)</name><type>STRING</type><default>15</default><readonly>false</readonly><description>Approximate seconds for a full open/close. Used to report movement to Navigator (RF shades give no position feedback).</description></property>
+      <property><name>Action Repeat Count</name><type>LIST</type><items><item>0</item><item>1</item><item>2</item><item>3</item></items><default>0</default><readonly>false</readonly><description>Extra times to re-send Open/Close over RF for reliability (the Bond app effectively does this). 1 is a good default.</description></property>
+      <property><name>Invert Position</name><type>LIST</type><items><item>No</item><item>Yes</item></items><default>No</default><readonly>false</readonly><description>Flip open/closed mapping for awnings or top-down shades.</description></property>
+      <property><name>Debug Mode</name><type>LIST</type><items><item>Off</item><item>Print</item><item>Log</item><item>Print and Log</item></items><default>Print</default><readonly>false</readonly></property>
+    </properties>
+    <actions>
+      <action><name>Register With Gateway</name><command>Register With Gateway</command></action>
+      <action><name>Refresh Device List</name><command>Refresh Device List</command></action>
+      <action><name>Preset (My)</name><command>Preset</command></action>
+    </actions>
+  </config>
+  <connections>
+    <connection>
+      <id>5001</id>
+      <facing>6</facing>
+      <connectionname>Bond Shade</connectionname>
+      <type>2</type>
+      <consumer>False</consumer>
+      <audiosource>False</audiosource>
+      <videosource>False</videosource>
+      <linelevel>False</linelevel>
+      <classes>
+        <class>
+          <classname>BLIND</classname>
+        </class>
+      </classes>
+    </connection>
+    <connection>
+      <id>999</id>
+      <facing>1</facing>
+      <connectionname>Bond Device</connectionname>
+      <type>1</type>
+      <consumer>True</consumer>
+      <audiosource>False</audiosource>
+      <videosource>False</videosource>
+      <linelevel>False</linelevel>
+      <classes>
+        <class>
+          <classname>BOND_DEVICE</classname>
+          <autobind>True</autobind>
+        </class>
+      </classes>
+    </connection>
+  </connections>
+  <capabilities>
+    <always_send_level>True</always_send_level>
+    <can_stop>True</can_stop>
+    <has_level>True</has_level>
+    <level_closed>0</level_closed>
+    <level_open>100</level_open>
+    <level_unknown>50</level_unknown>
+  </capabilities>
+  <composer_categories>
+    <category>Motorization</category>
+  </composer_categories>
+</devicedata>

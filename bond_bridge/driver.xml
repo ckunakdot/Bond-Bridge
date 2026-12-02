@@ -1,0 +1,66 @@
+<devicedata>
+  <copyright>Copyright 2026 Corey Kunak</copyright>
+  <creator>Corey Kunak</creator>
+  <manufacturer>Bond Home</manufacturer>
+  <name>Bond Bridge (Gateway)</name>
+  <model>Bond Bridge / Bridge Pro</model>
+  <created>07/11/2026 12:00 AM</created>
+  <modified>07/11/2026 12:00 AM</modified>
+  <version>1.0.26</version>
+  <small image_source="c4z">icons/device_sm.png</small>
+  <large image_source="c4z">icons/device_lg.png</large>
+  <control>lua_gen</control>
+  <controlmethod>ip</controlmethod>
+  <driver>DriverWorks</driver>
+  <combo>True</combo>
+  <OnlineCategory>others</OnlineCategory>
+  <config>
+    <script file="driver.lua"/>
+    <documentation file="www/documentation.html"/>
+    <properties>
+      <property><name>Driver Version</name><type>STRING</type><default>2.0</default><readonly>true</readonly></property>
+      <property><name>Connection Status</name><type>STRING</type><default>Not configured</default><readonly>true</readonly></property>
+      <property><name>-- conn</name><type>LABEL</type><default>Connection to Bond Bridge</default></property>
+      <property><name>IP Address</name><type>STRING</type><default/><readonly>false</readonly><description>IP or hostname of the Bond Bridge (e.g. 192.168.1.50)</description></property>
+      <property><name>Bond Token</name><type>STRING</type><default/><password>true</password><readonly>false</readonly><description>Local API token. Use Get Token within 10 min of a power-cycle, or paste from the Bond Home app.</description></property>
+      <property><name>Poll Interval (s)</name><type>RANGED_INTEGER</type><minimum>0</minimum><maximum>3600</maximum><default>5</default><readonly>false</readonly><description>How often to refresh device state. 0 disables polling.</description></property>
+      <property><name>-- status</name><type>LABEL</type><default>Status</default></property>
+      <property><name>Bond ID</name><type>STRING</type><default/><readonly>true</readonly></property>
+      <property><name>Firmware Version</name><type>STRING</type><default/><readonly>true</readonly></property>
+      <property><name>Discovered Devices</name><type>STRING</type><default/><readonly>true</readonly></property>
+      <property><name>Debug Mode</name><type>LIST</type><items><item>Off</item><item>Print</item><item>Log</item><item>Print and Log</item></items><default>Off</default><readonly>false</readonly></property>
+    </properties>
+    <actions>
+      <action><name>Get Token</name><command>Get Token</command></action>
+      <action><name>Discover Devices</name><command>Discover Devices</command></action>
+      <action><name>Print Device Table</name><command>Print Device Table</command></action>
+      <action><name>Dump Raw Devices</name><command>Dump Raw Devices</command></action>
+      <action><name>Test Open</name><command>Test Open</command></action>
+      <action><name>Test Close</name><command>Test Close</command></action>
+      <action><name>Test ToggleOpen</name><command>Test ToggleOpen</command></action>
+      <action><name>Test Hold</name><command>Test Hold</command></action>
+      <action><name>Probe Keypads</name><command>Probe Keypads</command></action>
+    </actions>
+  </config>
+  <connections>
+    <connection>
+      <id>1</id>
+      <facing>6</facing>
+      <connectionname>Bond Device</connectionname>
+      <type>1</type>
+      <consumer>False</consumer>
+      <audiosource>False</audiosource>
+      <videosource>False</videosource>
+      <linelevel>False</linelevel>
+      <classes>
+        <class>
+          <classname>BOND_DEVICE</classname>
+          <autobind>True</autobind>
+        </class>
+      </classes>
+    </connection>
+  </connections>
+  <composer_categories>
+    <category>Motorization</category>
+  </composer_categories>
+</devicedata>

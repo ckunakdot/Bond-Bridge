@@ -1,0 +1,71 @@
+<devicedata>
+  <copyright>Copyright 2026 Corey Kunak</copyright>
+  <creator>Corey Kunak</creator>
+  <manufacturer>Bond Home</manufacturer>
+  <name>Bond Light</name>
+  <model>Bond - Light / Dimmer</model>
+  <created>07/11/2026 12:00 AM</created>
+  <modified>07/11/2026 05:00 PM</modified>
+  <version>1.0.27</version>
+  <small image_source="c4z">device_sm.png</small>
+  <large image_source="c4z">device_lg.png</large>
+  <control>lua_gen</control>
+  <proxy proxybindingid="5001">light</proxy>
+  <driver>DriverWorks</driver>
+  <config>
+    <script file="driver.lua"/>
+    <documentation file="www/documentation.html"/>
+    <properties>
+      <property><name>Bond Device</name><type>LIST</type><items><item>-- select --</item></items><default>-- select --</default><readonly>false</readonly><description>Choose the Bond device (list populated by the gateway once bound).</description></property>
+      <property><name>Bond Device ID</name><type>STRING</type><default/><readonly>false</readonly><description>Auto-filled by the dropdown, OR type the id from the gateway's Print Device Table (e.g. 6617d9b1).</description></property>
+      <property><name>Device Info</name><type>STRING</type><default/><readonly>true</readonly></property>
+      <property><name>Debug Mode</name><type>LIST</type><items><item>Off</item><item>Print</item><item>Log</item><item>Print and Log</item></items><default>Print</default><readonly>false</readonly></property>
+    </properties>
+    <actions>
+      <action><name>Register With Gateway</name><command>Register With Gateway</command></action>
+      <action><name>Refresh Device List</name><command>Refresh Device List</command></action>
+    </actions>
+  </config>
+  <connections>
+    <connection>
+      <id>5001</id>
+      <facing>6</facing>
+      <connectionname>Bond Light</connectionname>
+      <type>2</type>
+      <consumer>False</consumer>
+      <audiosource>False</audiosource>
+      <videosource>False</videosource>
+      <linelevel>False</linelevel>
+      <classes>
+        <class>
+          <classname>LIGHT</classname>
+        </class>
+      </classes>
+    </connection>
+    <connection>
+      <id>999</id>
+      <facing>1</facing>
+      <connectionname>Bond Device</connectionname>
+      <type>1</type>
+      <consumer>True</consumer>
+      <audiosource>False</audiosource>
+      <videosource>False</videosource>
+      <linelevel>False</linelevel>
+      <classes>
+        <class>
+          <classname>BOND_DEVICE</classname>
+          <autobind>True</autobind>
+        </class>
+      </classes>
+    </connection>
+  </connections>
+  <capabilities>
+    <dimmer>True</dimmer>
+    <supports_target>True</supports_target>
+    <supports_color>False</supports_color>
+    <supports_color_temperature>False</supports_color_temperature>
+  </capabilities>
+  <composer_categories>
+    <category>Lighting</category>
+  </composer_categories>
+</devicedata>

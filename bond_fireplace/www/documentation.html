@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bond Fireplace &mdash; Control4 Driver Documentation</title>
+<style>
+  :root {
+    --base: oklch(0.1738 0.0311 265.75);
+    --bg: var(--base);
+    --panel: oklch(1 0 0 / 6%);
+    --panel-2: oklch(1 0 0 / 11%);
+    --line: oklch(1 0 0 / 10%);
+    --ink: oklch(0.97 0.005 265);
+    --ink-dim: oklch(0.74 0.02 265);
+    --ink-faint: oklch(0.60 0.022 265);
+    --accent: oklch(0.78 0.13 210);
+    --accent-dim: oklch(0.60 0.10 210);
+    --amber: oklch(0.78 0.14 75);
+    --red: oklch(0.68 0.19 25);
+    --blue: oklch(0.74 0.12 250);
+    --mono: "SFMono-Regular", ui-monospace, "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; min-height: 100%; }
+  body {
+    margin: 0; min-height: 100vh;
+    background-color: var(--base);
+    background-image:
+      radial-gradient(ellipse at bottom left, oklch(0.2634 0.0889 260.57) 0%, transparent 35%),
+      radial-gradient(ellipse at bottom right, oklch(0.3783 0.0673 230.79) 0%, transparent 60%),
+      radial-gradient(ellipse at top right, oklch(0.2922 0.0715 317.22) 0%, var(--base) 55%);
+    background-attachment: fixed; background-repeat: no-repeat;
+    color: var(--ink); font-family: var(--sans); line-height: 1.6; font-size: 15px;
+  }
+  ::selection { background: var(--accent-dim); color: #fff; }
+  .wrap { display: grid; grid-template-columns: 240px 1fr; max-width: 1180px; margin: 0 auto; min-height: 100vh; }
+  nav.side {
+    background: oklch(0.14 0.026 268 / 55%); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-right: 1px solid var(--line); padding: 28px 0 40px; position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+  }
+  .brand { padding: 0 24px 22px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+  .brand .led { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); margin-right: 8px; vertical-align: middle; }
+  .brand .name { font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; color: var(--ink); font-weight: 600; vertical-align: middle; }
+  .brand .sub { display: block; margin-top: 6px; color: var(--ink-faint); font-size: 11px; font-family: var(--mono); letter-spacing: 0.02em; }
+  nav.side a { display: block; padding: 7px 24px; color: var(--ink-dim); text-decoration: none; font-size: 13.5px; border-left: 2px solid transparent; transition: color .15s, border-color .15s, background .15s; }
+  nav.side a:hover { color: var(--ink); background: var(--panel); }
+  nav.side a.group { color: var(--ink-faint); font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 20px; pointer-events: none; padding-bottom: 2px; }
+  main { padding: 0 56px 120px; max-width: 820px; }
+  header.hero { padding: 64px 0 44px; border-bottom: 1px solid var(--line); margin-bottom: 44px; }
+  header.hero .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+  header.hero h1 { font-size: 40px; line-height: 1.1; margin: 0 0 18px; font-weight: 700; letter-spacing: -0.02em; }
+  header.hero p.lead { font-size: 17px; color: var(--ink-dim); margin: 0; max-width: 62ch; }
+  .pipeline { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; font-family: var(--mono); font-size: 12px; }
+  .pipeline span { background: var(--panel); border: 1px solid var(--line); padding: 6px 12px; border-radius: 5px; color: var(--ink-dim); }
+  .pipeline span.arw { border: none; background: none; color: var(--accent); padding: 6px 2px; }
+  section { margin-bottom: 52px; scroll-margin-top: 24px; }
+  h2 { font-size: 24px; margin: 0 0 6px; letter-spacing: -0.01em; font-weight: 650; }
+  h2 .num { font-family: var(--mono); color: var(--accent); font-size: 14px; margin-right: 12px; font-weight: 500; }
+  h3 { font-size: 16px; margin: 32px 0 10px; color: var(--ink); font-weight: 600; }
+  .section-sub { color: var(--ink-faint); margin: 0 0 24px; font-size: 14px; }
+  p { margin: 0 0 14px; }
+  a { color: var(--blue); }
+  ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+  ol.steps > li { position: relative; padding: 0 0 20px 44px; margin: 0; }
+  ol.steps > li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; border: 1px solid var(--accent-dim); color: var(--accent); border-radius: 7px; display: grid; place-items: center; font-family: var(--mono); font-size: 13px; background: var(--panel); }
+  ol.steps > li::after { content: ""; position: absolute; left: 13.5px; top: 30px; bottom: 2px; width: 1px; background: var(--line); }
+  ol.steps > li:last-child::after { display: none; }
+  ol.steps b { color: var(--ink); }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: 13.5px; }
+  th { text-align: left; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); padding: 8px 14px; border-bottom: 1px solid var(--line); font-weight: 500; }
+  td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-dim); }
+  td:first-child { color: var(--ink); font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  code { font-family: var(--mono); font-size: 0.88em; background: var(--panel-2); border: 1px solid var(--line); padding: 1px 6px; border-radius: 4px; color: var(--accent); }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; overflow-x: auto; margin: 0 0 20px; font-size: 12.5px; line-height: 1.55; }
+  pre code { background: none; border: none; padding: 0; color: var(--ink-dim); }
+  pre .g { color: var(--accent); }
+  pre .b { color: var(--blue); }
+  .callout { border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--panel); border-radius: 6px; padding: 14px 18px; margin: 0 0 20px; font-size: 14px; color: var(--ink-dim); }
+  .callout.warn { border-left-color: var(--amber); }
+  .callout.info { border-left-color: var(--blue); }
+  .callout.danger { border-left-color: var(--red); }
+  .callout b { color: var(--ink); }
+  .callout .tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 5px; }
+  .callout.warn .tag { color: var(--amber); }
+  .callout.info .tag { color: var(--blue); }
+  .callout.danger .tag { color: var(--red); }
+  ul.plain { padding-left: 20px; margin: 0 0 16px; }
+  ul.plain li { margin-bottom: 6px; color: var(--ink-dim); }
+  ul.plain li b { color: var(--ink); }
+  footer { border-top: 1px solid var(--line); padding-top: 24px; color: var(--ink-faint); font-size: 12.5px; font-family: var(--mono); }
+  @media (max-width: 860px) {
+    .wrap { grid-template-columns: 1fr; }
+    nav.side { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); }
+    main { padding: 0 24px 80px; }
+    header.hero h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="side">
+    <div class="brand">
+      <span class="led"></span><span class="name">Bond Fireplace</span>
+      <span class="sub">Control4 Fireplace Driver</span>
+    </div>
+    <a class="group">Setup</a>
+    <a href="#requirements">Requirements</a>
+    <a href="#setup">Installation</a>
+    <a class="group">Control</a>
+    <a href="#commands">Command Mapping</a>
+    <a class="group">Reference</a>
+    <a href="#properties">Properties</a>
+    <a href="#state">State Feedback</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <a href="#history">Version History</a>
+  </nav>
+  <main>
+    <header class="hero">
+      <div class="eyebrow">Control4 Fireplace Driver</div>
+      <h1>Bond Fireplace</h1>
+      <p class="lead">Control a Bond fireplace from Control4 — power and flame level — with a state-aware Navigator tile and events for on/off and flame/fan levels.</p>
+      <div class="pipeline"><span>Control4</span><span class="arw">&rarr;</span><span>Bond Bridge</span><span class="arw">&rarr;</span><span>RF Fireplace</span></div>
+    </header>
+    <section id="requirements">
+      <h2><span class="num">01</span>Requirements</h2>
+      <p class="section-sub"></p>
+      <ul class="plain">
+        <li>The <b>Bond Bridge</b> gateway driver, installed and connected.</li>
+        <li>A <b>Bond-controlled fireplace</b> paired in the Bond Home app.</li>
+        <li>Control4 OS 3.3.0 or newer.</li>
+      </ul>
+    </section>
+    <section id="setup">
+      <h2><span class="num">02</span>Installation</h2>
+      <p class="section-sub"></p>
+      <ol class="steps">
+        <li>Make sure the <b>Bond Bridge</b> gateway is already installed and connected.</li>
+        <li>Add <code>bond_fireplace.c4z</code> to your project.</li>
+        <li>Bind its <b>Bond Device</b> connection to the Bond Bridge gateway.</li>
+        <li>Pick the device from the <b>Bond Device</b> dropdown (populated by the gateway).</li>
+      </ol>
+    </section>
+    <section id="commands">
+      <h2><span class="num">03</span>Command Mapping</h2>
+      <p class="section-sub"></p>
+      <table>
+        <tr><th>Control4</th><th>Bond Action</th></tr>
+        <tr><td>On / Off</td><td>TurnOn / TurnOff</td></tr>
+        <tr><td>Toggle</td><td>TogglePower</td></tr>
+        <tr><td>Set Level</td><td>SetFlame (flame height)</td></tr>
+      </table>      <div class="callout info"><span class="tag">Layout</span>This driver presents a power tile with flame level as brightness. The icon set also includes fan-speed and separate flame-up/down artwork for a future multi-tile layout.</div>
+    </section>
+    <section id="properties">
+      <h2><span class="num">04</span>Properties</h2>
+      <p class="section-sub"></p>
+      <table>
+        <tr><th>Property</th><th>Description</th></tr>
+        <tr><td>Bond Device</td><td>Dropdown of fireplaces from the gateway.</td></tr>
+        <tr><td>Bond Device ID</td><td>Auto-filled.</td></tr>
+        <tr><td>Debug Mode</td><td>Off / Print / Log / Print and Log.</td></tr>
+      </table>
+    </section>
+    <section id="state">
+      <h2><span class="num">05</span>State Feedback</h2>
+      <p class="section-sub"></p>
+<p>State icons switch between On and Off in Navigator, and the driver fires events (<code>Fireplace Turned On/Off</code>, flame and fan levels) for programming.</p>
+    </section>
+    <section id="troubleshooting">
+      <h2><span class="num">06</span>Troubleshooting</h2>
+      <p class="section-sub"></p>
+      <table>
+        <tr><th>Symptom</th><th>Cause / Fix</th></tr>
+        <tr><td>Tile icon blank</td><td>Reinstall and restart Composer to clear the icon cache.</td></tr>
+        <tr><td>Flame level ignored</td><td>The fireplace may be on/off only.</td></tr>
+      </table>
+    </section>
+    <section id="history">
+      <h2><span class="num">07</span>Version History</h2>
+      <p class="section-sub"></p>
+      <table>
+        <tr><th>Version</th><th>Notes</th></tr>
+        <tr><td>1.0.25</td><td>State-aware Navigator icons (5 sizes), on/off + flame/fan events, dual level-notify, online reporting.</td></tr>
+      </table>
+    </section>
+    <footer>
+      Bond Home &middot; Control4 DriverWorks &middot; v1.0.25 &middot; &copy; 2026 Corey Kunak / Den of Technology
+    </footer>
+  </main>
+</div>
+</body>
+</html>
